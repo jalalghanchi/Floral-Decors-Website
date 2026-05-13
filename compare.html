@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Compare Florals | Bloom Collection</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Segoe+UI:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* Enhanced Professional Styles with Refined Pastel Theme */
+:root {
+    --mauve: #9d8189;
+    --rose: #f4acb7;
+    --soft: #ffcad4;
+    --white: #ffffff;
+    --mint: #d8e2dc;
+    --primary-color: #9d8189;
+    --secondary-color: #f4acb7;
+    --accent-color: #ffcad4;
+    --text-dark: #5a4a4f;
+    --text-light: #8b7479;
+    --bg-light: #f9f5f6;
+    --shadow-sm: 0 2px 4px rgba(157, 129, 137, 0.08);
+    --shadow-md: 0 4px 6px rgba(157, 129, 137, 0.12);
+    --shadow-lg: 0 10px 25px rgba(157, 129, 137, 0.18);
+    --shadow-3d: 0 20px 40px rgba(157, 129, 137, 0.15), 0 8px 16px rgba(157, 129, 137, 0.12);
+    --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    line-height: 1.6;
+    color: var(--text-dark);
+    overflow-x: hidden;
+    background: linear-gradient(135deg, #fff6fa 0%, #f9f5f6 100%);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    color: var(--mauve);
+}
+
+/* Loading Animation */
+.page-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--mint), var(--soft));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.5s, visibility 0.5s;
+}
+
+.page-loader.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-content {
+    text-align: center;
+}
+
+.loader-icon {
+    font-size: 3.5rem;
+    color: var(--rose);
+    animation: float 2s ease-in-out infinite;
+    filter: drop-shadow(0 4px 8px rgba(244, 172, 183, 0.3));
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+.loader-content p {
+    margin-top: 1.5rem;
+    color: var(--mauve);
+    font-weight: 600;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+}
+
+/* Enhanced Navbar */
+.nav-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: transparent;
+    transition: var(--transition);
+    padding: 1rem 0;
+}
+
+.nav-wrapper.scrolled {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 2px 20px rgba(157, 129, 137, 0.1);
+    padding: 0.5rem 0;
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--white);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: var(--transition);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.nav-wrapper.scrolled .logo {
+    color: var(--mauve);
+    text-shadow: none;
+}
+
+.logo i {
+    font-size: 1.8rem;
+    animation: gentle-spin 3s ease-in-out infinite;
+}
+
+@keyframes gentle-spin {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(10deg); }
+}
+
+.logo span {
+    color: var(--soft);
+    background: linear-gradient(135deg, var(--soft), var(--rose));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-wrapper.scrolled .logo span {
+    background: linear-gradient(135deg, var(--rose), var(--soft));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.nav-item {
+    position: relative;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--white);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.5rem 0;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.nav-wrapper.scrolled .nav-link {
+    color: var(--text-dark);
+    text-shadow: none;
+}
+
+.nav-link:hover {
+    color: var(--rose);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--rose), var(--soft));
+    transition: width 0.4s ease;
+    border-radius: 2px;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* Dropdown Menu */
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: var(--white);
+    min-width: 220px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(157, 129, 137, 0.2);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: var(--transition);
+    padding: 0.75rem 0;
+    margin-top: 0.5rem;
+    border: 1px solid var(--mint);
+}
+
+.nav-item:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1.5rem;
+    color: var(--text-dark);
+    text-decoration: none;
+    transition: var(--transition);
+    font-size: 0.9rem;
+}
+
+.dropdown-item:hover {
+    background: linear-gradient(90deg, var(--mint), var(--soft));
+    color: var(--mauve);
+    padding-left: 2rem;
+}
+
+.dropdown-item i {
+    color: var(--rose);
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.dropdown-item:hover i {
+    transform: scale(1.2);
+    color: var(--mauve);
+}
+
+/* Mobile Toggle */
+.mobile-toggle {
+    display: none;
+    font-size: 1.5rem;
+    color: var(--white);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.nav-wrapper.scrolled .mobile-toggle {
+    color: var(--mauve);
+}
+
+/* Hero Section - Balanced Pinkish Effect */
+.hero-section {
+    background: linear-gradient(135deg, rgba(157, 129, 137, 0.75), rgba(244, 172, 183, 0.65)), 
+                url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1600') center/cover;
+    padding: 180px 30px 100px;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 202, 212, 0.15), transparent);
+    animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.7; }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    padding: 12px 28px;
+    border-radius: 50px;
+    margin-bottom: 25px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    animation: fadeInDown 1s ease;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-badge i {
+    color: #ffd700;
+    font-size: 1.3rem;
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.1); }
+}
+
+.hero-badge span {
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    color: #ffffff;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 20px;
+    text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.4);
+    animation: fadeInUp 1s ease 0.2s backwards;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-subtitle {
+    font-size: 1.35rem;
+    margin-bottom: 15px;
+    opacity: 0.98;
+    animation: fadeInUp 1s ease 0.4s backwards;
+    color: #ffffff;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+    font-weight: 500;
+}
+
+.hero-description {
+    font-size: 1.1rem;
+    max-width: 700px;
+    margin: 0 auto 35px;
+    opacity: 0.95;
+    line-height: 1.8;
+    animation: fadeInUp 1s ease 0.6s backwards;
+    color: #f5f5f5;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.hero-features {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1rem;
+    animation: fadeInUp 1s ease 0.8s backwards;
+    color: #ffffff;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.feature-item i {
+    font-size: 1.5rem;
+    color: #ffd700;
+    filter: drop-shadow(1px 1px 2px rgba(0, 0, 0, 0.3));
+}
+
+/* Main Content */
+.main-content {
+    padding: 60px 15px;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    color: var(--mauve);
+    margin-bottom: 15px;
+    font-family: 'Playfair Display', serif;
+}
+
+.section-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Filters */
+.filters {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.filters button {
+    padding: 12px 28px;
+    margin: 5px;
+    border: 2px solid var(--rose);
+    border-radius: 50px;
+    background: white;
+    color: var(--mauve);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.filters button:hover,
+.filters button.active {
+    background: linear-gradient(135deg, var(--rose), var(--soft));
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: transparent;
+}
+
+/* Compare Button - Fixed Positioning */
+.compare-btn-container {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 0 15px;
+}
+
+#compareBtn {
+    padding: 16px 35px;
+    background: linear-gradient(135deg, var(--mauve), var(--rose));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow-lg);
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#compareBtn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-3d);
+}
+
+#compareBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#compareBtn .badge {
+    background: rgba(255, 255, 255, 0.3);
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+}
+
+/* Products Grid - 4 Cards Per Row with 3D Shadow */
+.product {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(157, 129, 137, 0.2), 
+                0 4px 8px rgba(157, 129, 137, 0.15);
+    text-align: center;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid transparent;
+    overflow: hidden;
+    margin-bottom: 25px;
+    height: 100%;
+}
+
+.product::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--rose), var(--soft), var(--mint));
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+}
+
+.product:hover::before {
+    transform: scaleX(1);
+}
+
+.product:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(157, 129, 137, 0.25), 
+                0 10px 20px rgba(157, 129, 137, 0.2);
+    border-color: var(--mint);
+}
+
+.product.selected {
+    border-color: var(--rose);
+    background: linear-gradient(135deg, rgba(244, 172, 183, 0.05), rgba(216, 226, 220, 0.05));
+    box-shadow: 0 12px 30px rgba(244, 172, 183, 0.3), 
+                0 6px 15px rgba(244, 172, 183, 0.2);
+}
+
+.product.selected::before {
+    transform: scaleX(1);
+}
+
+.product img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 18px;
+    transition: transform 0.4s ease;
+}
+
+.product:hover img {
+    transform: scale(1.05);
+}
+
+.product h4 {
+    color: var(--mauve);
+    margin: 15px 0 10px;
+    font-size: 1.35rem;
+    font-family: 'Playfair Display', serif;
+}
+
+.product p {
+    font-size: 1rem;
+    color: var(--text-light);
+    margin: 8px 0;
+}
+
+.product p:first-of-type {
+    font-weight: 600;
+    color: var(--rose);
+    font-size: 1.15rem;
+}
+
+.product input[type="checkbox"] {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    accent-color: var(--rose);
+    z-index: 10;
+}
+
+/* Compare Section */
+#compareSection {
+    display: none;
+    margin-top: 80px;
+    padding: 60px 30px;
+    background: white;
+    border-radius: 30px;
+    box-shadow: var(--shadow-lg);
+}
+
+#compareSection.show {
+    display: block;
+    animation: slideUp 0.6s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.compare-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.compare-header h2 {
+    font-size: 2.5rem;
+    color: var(--mauve);
+    margin-bottom: 15px;
+    font-family: 'Playfair Display', serif;
+}
+
+.compare-header p {
+    color: var(--text-light);
+    font-size: 1.1rem;
+}
+
+.compareCard {
+    background: linear-gradient(135deg, #fff 0%, var(--bg-light) 100%);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(157, 129, 137, 0.2);
+    border: 2px solid var(--mint);
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.compareCard:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.compareCard img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.compareCard h4 {
+    font-size: 1.5rem;
+    color: var(--mauve);
+    margin-bottom: 12px;
+    font-family: 'Playfair Display', serif;
+}
+
+.compareCard p {
+    font-size: 1.05rem;
+    color: var(--text-light);
+    margin: 8px 0;
+}
+
+.compareCard p:first-of-type {
+    font-weight: 600;
+    color: var(--rose);
+    font-size: 1.2rem;
+}
+
+.compareTableWrap {
+    overflow-x: auto;
+    border-radius: 20px;
+    box-shadow: var(--shadow-md);
+    margin-top: 30px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 20px;
+    text-align: center;
+    font-size: 1.05rem;
+}
+
+th {
+    background: linear-gradient(135deg, var(--mauve), var(--rose));
+    color: white;
+    font-weight: 600;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+}
+
+td {
+    border-top: 2px solid var(--mint);
+    color: var(--text-dark);
+}
+
+tr:nth-child(even) td {
+    background: var(--bg-light);
+}
+
+tr:hover td {
+    background: rgba(244, 172, 183, 0.1);
+}
+
+td:first-child {
+    font-weight: 600;
+    color: var(--mauve);
+}
+
+.reset-btn {
+    display: block;
+    margin: 40px auto 0;
+    padding: 14px 32px;
+    background: white;
+    color: var(--mauve);
+    border: 2px solid var(--mauve);
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.reset-btn:hover {
+    background: var(--mauve);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+ .footer {
+                background: linear-gradient(135deg, var(--mauve), #7d6670);
+                color: var(--white);
+                padding: 5rem 2rem 2rem;
+                position: relative;
+                overflow: hidden;
+            }
+            
+            .footer::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -50%;
+                width: 200%;
+                height: 100%;
+                background: radial-gradient(circle, rgba(244, 172, 183, 0.1), transparent);
+                pointer-events: none;
+            }
+            
+            .footer-grid {
+                max-width: 1400px;
+                margin: 0 auto;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 3.5rem;
+                margin-bottom: 3rem;
+                position: relative;
+            }
+            
+            .footer-brand h2 {
+                font-size: 2.3rem;
+                margin-bottom: 1.5rem;
+                color: var(--soft);
+                font-weight: 700;
+            }
+            
+            .footer-brand p {
+                margin-bottom: 2rem;
+                opacity: 0.95;
+                line-height: 1.9;
+                color: rgba(255, 255, 255, 0.9);
+            }
+            
+            .social {
+                display: flex;
+                gap: 1.2rem;
+            }
+            
+            .social a {
+                width: 50px;
+                height: 50px;
+                background: rgba(255, 255, 255, 0.15);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+                color: var(--white);
+                text-decoration: none;
+                transition: var(--transition);
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+            }
+            
+            .social a:hover {
+                background: var(--rose);
+                transform: translateY(-5px) scale(1.1);
+                box-shadow: 0 10px 25px rgba(244, 172, 183, 0.4);
+                border-color: var(--rose);
+            }
+            
+            .footer h3 {
+                font-size: 1.5rem;
+                margin-bottom: 2rem;
+                color: var(--soft);
+                font-weight: 600;
+            }
+            
+            .footer ul {
+                list-style: none;
+            }
+            
+            .footer ul li {
+                margin-bottom: 1rem;
+            }
+            
+            .footer ul li a {
+                color: rgba(255, 255, 255, 0.9);
+                text-decoration: none;
+                transition: var(--transition);
+                display: inline-block;
+            }
+            
+            .footer ul li a:hover {
+                color: var(--soft);
+                padding-left: 0.8rem;
+                transform: translateX(5px);
+            }
+            
+            .footer p {
+                color: rgba(255, 255, 255, 0.9);
+                margin-bottom: 0.8rem;
+            }
+            
+            .footer p i {
+                color: var(--rose);
+                margin-right: 0.5rem;
+                font-size: 1.1rem;
+            }
+            
+            .footer-bottom {
+                max-width: 1400px;
+                margin: 0 auto;
+                padding-top: 2.5rem;
+                border-top: 1px solid rgba(255, 255, 255, 0.15);
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 1rem;
+                opacity: 0.9;
+                font-size: 0.95rem;
+                position: relative;
+            }
+
+/* Responsive Design */
+@media(max-width: 992px) {
+    .nav-list {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 320px;
+        height: 100vh;
+        background: white;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 100px 2rem 2rem;
+        box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
+        transition: right 0.4s ease;
+        gap: 0;
+    }
+    
+    .nav-list.active {
+        right: 0;
+    }
+    
+    .nav-item {
+        width: 100%;
+        border-bottom: 1px solid var(--mint);
+        padding: 1rem 0;
+    }
+    
+    .nav-link {
+        color: var(--text-dark);
+        text-shadow: none;
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .dropdown-menu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        border: none;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        margin-top: 0;
+        padding: 0;
+    }
+    
+    .nav-item.open .dropdown-menu {
+        max-height: 500px;
+        padding: 0.5rem 0;
+    }
+    
+    .mobile-toggle {
+        display: block;
+    }
+    
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .hero-features {
+        gap: 25px;
+    }
+}
+
+@media(max-width: 768px) {
+    .hero-section {
+        padding: 140px 20px 70px;
+    }
+    
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+}
+
+@media(max-width: 480px) {
+    .nav-list {
+        width: 280px;
+    }
+    
+    .hero-title {
+        font-size: 1.75rem;
+    }
+    
+    .hero-features {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .filters button {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+    
+    #compareBtn {
+        padding: 14px 28px;
+        font-size: 0.95rem;
+    }
+    
+    th, td {
+        padding: 15px 10px;
+        font-size: 0.95rem;
+    }
+}
+</style>
+</head>
+
+<body>
+<!-- Page Loader -->
+<div class="page-loader" id="pageLoader">
+    <div class="loader-content">
+        <div class="loader-icon">
+            <i class="fa-solid fa-spa"></i>
+        </div>
+        <p>LOADING...</p>
+    </div>
+</div>
+
+<!-- Navbar -->
+<nav class="nav-wrapper" id="mainNav">
+    <div class="nav-container">
+        <a href="home.html" class="logo">
+            <i class="fa-solid fa-seedling"></i>
+            FLORA<span>PRO</span>
+        </a>
+        <ul class="nav-list" id="navList">
+            <li class="nav-item"><a href="home.html" class="nav-link">Home</a></li>
+            <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+            <li class="nav-item">
+                <a href="products.html" class="nav-link">Products <i class="fa-solid fa-chevron-down" style="font-size: 10px"></i></a>
+                <div class="dropdown-menu">
+                    <a href="rose.html" class="dropdown-item"><i class="fa-solid fa-leaf"></i> Rose</a>
+                    <a href="lilies.html" class="dropdown-item"><i class="fa-solid fa-spa"></i> Lilies</a>
+                    <a href="tulips.html" class="dropdown-item"><i class="fa-solid fa-gift"></i> Tulips</a>
+                    <a href="jasmine.html" class="dropdown-item"><i class="fa-solid fa-box"></i> Jasmine</a>
+                    <a href="peonies.html" class="dropdown-item"><i class="fa-solid fa-leaf"></i> Peonies</a>
+                    <a href="sunflowers.html" class="dropdown-item"><i class="fa-solid fa-spa"></i> Sunflowers</a>
+                    <a href="orchids.html" class="dropdown-item"><i class="fa-solid fa-gift"></i> Orchids</a>
+                    <a href="marigold.html" class="dropdown-item"><i class="fa-solid fa-box"></i> Marigold</a>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a href="events.html" class="nav-link">Events <i class="fa-solid fa-chevron-down" style="font-size: 10px"></i></a>
+                <div class="dropdown-menu">
+                    <a href="events.html" class="dropdown-item"><i class="fa-solid fa-church"></i> Mehendi Night</a>
+                    <a href="events.html" class="dropdown-item"><i class="fa-solid fa-building"></i> Wedding Decor</a>
+                    <a href="events.html" class="dropdown-item"><i class="fa-solid fa-people-group"></i> Bridal Shower</a>
+                    <a href="events.html" class="dropdown-item"><i class="fa-solid fa-cake-candles"></i> Birthday Bash</a>
+                    <a href="events.html" class="dropdown-item"><i class="fa-solid fa-people-group"></i> Graduation Ceremony</a>
+                    <a href="events.html" class="dropdown-item"><i class="fa-solid fa-people-group"></i> Reception Decor</a>
+                </div>
+            </li>
+            <li class="nav-item"><a href="compare.html" class="nav-link">Comparison</a></li>
+            <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="mobile-toggle" id="menuBtn">
+            <i class="fa-solid fa-bars-staggered"></i>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-content">
+        <div class="hero-badge">
+            <i class="fa-solid fa-star"></i>
+            <span>YOUR TRUSTED FLORAL EXPERT</span>
+        </div>
+        <h1 class="hero-title">Smart Floral Comparison</h1>
+        <p class="hero-subtitle">Make Informed Decisions with Our Professional Tool</p>
+        <p class="hero-description">
+            Compare our premium floral collections side-by-side. Select any two items to see detailed 
+            comparisons of pricing, colors, and features. Perfect for weddings, events, and special 
+            occasions.
+        </p>
+        <div class="hero-features">
+            <div class="feature-item">
+                <i class="fa-solid fa-check-circle"></i>
+                <span>Instant Comparison</span>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Side-by-Side View</span>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-crown"></i>
+                <span>Premium Quality</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Content -->
+<div class="main-content">
+    <div class="container-fluid">
+        <div class="section-header">
+            <h2 class="section-title">Our Floral Collection</h2>
+            <p class="section-subtitle">Select any two items below to compare their features and make the perfect choice</p>
+        </div>
+
+        <div class="filters">
+            <button class="active" onclick="filterProducts('all')">All Collections</button>
+            <button onclick="filterProducts('Bouquet')">Bouquets</button>
+            <button onclick="filterProducts('Flower')">Flowers</button>
+            <button onclick="filterProducts('Decoration')">Decorations</button>
+            <button onclick="filterProducts('Event')">Events</button>
+            <button onclick="filterProducts('Gift')">Gifts</button>
+        </div>
+
+        <!-- Compare Button -->
+        <div class="compare-btn-container">
+            <button id="compareBtn" onclick="compareProducts()" disabled>
+                <i class="fa-solid fa-code-compare"></i>
+                Compare Selected
+                <span class="badge" id="selectedCount">0/2</span>
+            </button>
+        </div>
+
+        <!-- Products Grid - 4 Cards Per Row -->
+        <div class="row g-4" id="productsGrid">
+            <!-- Bouquets -->
+            <div class="col-12 col-sm-6 col-lg-4 col-xl-3 product-col" data-category="Bouquet">
+                <div class="product">
+                    <img src="C.img/rosebouq.png" alt="Rose Bouquet">
+                    <h4>Rose Bouquet</h4>
+                    <p>Price: $50</p>
+                    <p>Color: Red</p>
+                    <input type="checkbox" class="compareChk">
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4 col-xl-3 product-col" data-category="Bouquet">
+                <div class="product">
+                    <img src="C.img/b.bouq.png" alt="Bridal Bouquet">
+                    <h4>Bridal Bouquet</h4>
+                    <p>Price: $120</p>
+                    <p>Color: White</p>
+                    <input type="checkbox" class="compareChk">
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4 col-xl-3 product-col" data-category="Bouquet">
+                <div class="product">
+                    <img src="C.img/mix.bouq.png" alt="Mixed Flower Bouquet">
+                    <h4>Mixed Flower Bouquet</h4>
+                    <p>Price: $80</p>
+                    <p>Color: Multicolor</p>
+                    <input type="checkbox" class="compareChk">
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4 col-xl-3 product-col" data-category="Bouquet">
+                <div class="product">
+                    <img src="C.img/sunflower.bouq.png" alt="Sunflower Bouquet">
+                    <h4>Sunflower Bouquet</h4>
+                    <p>Price: $55</p>
+                    <p>Color: Yellow</p>
+                    <input type="checkbox" class="compareChk">
+                </div>
+            </div>
+
+            <!-- Flowers -->
+            <div class="col-12 col-sm-6 col-lg-4 col-xl-3 product-col" data-category="Flower">
+                <div class="product">
+                    <img src="C.img/tulip.png" alt="Tulip Flowers">
+                    <h4>Tulip Flowers</h4>
+                    <p>Price: $40</p>
+                    <p>Color: Pink</p>
+                    <input type="checkbox" class="compareChk">
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4 col-xl-3 product-col" data-category="Flower">
+                <div class="product">
+                    <img src="C.img/orchids.png" alt="Orchid Flowers">
+                    <h4>Orchid Flowers</h4>
+                    <p>Price: $70</p>
+                    <p>Color: Purple</p>
+                    <input type="checkbox" class="compareChk">
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4 col-xl-3 product-col" data-category="Flower">
+                <div class="product">
+                    <img src="C.img/lilly.png" alt="Lily Flowers">
+                    <h4>Lily Flowers</h4>
+                    <p>Price: $60</p>
+                    <p>Color: White</p>
+                    <input type="checkbox" class="compareChk">
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4 col-xl-3 product-col" data-category="Flower">
+                <div class="product">
+                    <img src="C.img/rose.bas.png" alt="Rose Basket">
+                    <h4>Rose Basket</h4>
+                    <p>Price: $95</p>
+                    <p>Color: Red</p>
+                    <input type="checkbox" class="compareChk">
+                </div>
+            </div>
+
+            <!-- Decoration -->
+            <div class="col-12 col-sm-6 col-lg-4 col-xl-3 product-col" data-category="Decoration">
+                <div class="product">
+                    <img src="C.img/table.png"Table Centerpiece">
+                    <h4>Table Centerpiece</h4>
+                    <p>Price: $90</p>
+                    <p>Color: Mixed</p>
+                    <input type="checkbox" class="compareChk">
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4 col-xl-3 product-col" data-category="Decoration">
+                <div class="product">
+                    <img src="C.img/floral.arch.png" alt="Floral Arch">
+                    <h4>Floral Arch</h4>
+                    <p>Price: $300</p>
+                    <p>Color: White & Green</p>
+                    <input type="checkbox" class="compareChk">
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4 col-xl-3 product-col" data-category="Decoration">
+                <div class="product">
+                    <img src="C.img/entr.png" alt="Entrance Flower Decor">
+                    <h4>Entrance Flower Decor</h4>
+                    <p>Price: $280</p>
+                    <p>Color: White & Pink</p>
+                    <input type="checkbox" class="compareChk">
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4 col-xl-3 product-col" data-category="Decoration">
+                <div class="product">
+                    <img src="C.img/car.png" alt="Car Flower Decoration">
+                    <h4>Car Flower Decoration</h4>
+                    <p>Price: $150</p>
+                    <p>Color: Red & White</p>
+                    <input type="checkbox" class="compareChk">
+                </div>
+            </div>
+
+            <!-- Event -->
+            <div class="col-12 col-sm-6 col-lg-4 col-xl-3 product-col" data-category="Event">
+                <div class="product">
+                    <img src="C.img/wed.png" alt="Wedding Decor">
+                    <h4>Wedding Floral Decor</h4>
+                    <p>Price: $600</p>
+                    <p>Color: Pastel</p>
+                    <input type="checkbox" class="compareChk">
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4 col-xl-3 product-col" data-category="Event">
+                <div class="product">
+                    <img src="C.img/stage.png" alt="Stage Decor">
+                    <h4>Stage Flower Decor</h4>
+                    <p>Price: $450</p>
+                    <p>Color: Red & Gold</p>
+                    <input type="checkbox" class="compareChk">
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4 col-xl-3 product-col" data-category="Event">
+                <div class="product">
+                    <img src="C.img/bday.png" alt="Birthday Decor">
+                    <h4>Birthday Floral Decor</h4>
+                    <p>Price: $350</p>
+                    <p>Color: Colorful</p>
+                    <input type="checkbox" class="compareChk">
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4 col-xl-3 product-col" data-category="Event">
+                <div class="product">
+                    <img src="C.img/eng.png" alt="Engagement Decor">
+                    <h4>Engagement Flower Decor</h4>
+                    <p>Price: $500</p>
+                    <p>Color: Pastel</p>
+                    <input type="checkbox" class="compareChk">
+                </div>
+            </div>
+
+            <!-- Gift -->
+            <div class="col-12 col-sm-6 col-lg-4 col-xl-3 product-col" data-category="Gift">
+                <div class="product">
+                    <img src="C.img/floralbas.png" alt="Flower Basket">
+                    <h4>Flower Basket</h4>
+                    <p>Price: $65</p>
+                    <p>Color: Yellow</p>
+                    <input type="checkbox" class="compareChk">
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4 col-xl-3 product-col" data-category="Gift">
+                <div class="product">
+                    <img src="C.img/lux.png" alt="Luxury Flower Box">
+                    <h4>Luxury Flower Box</h4>
+                    <p>Price: $150</p>
+                    <p>Color: Red & Black</p>
+                    <input type="checkbox" class="compareChk">
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4 col-xl-3 product-col" data-category="Gift">
+                <div class="product">
+                    <img src="C.img/hamper.png" alt="Flower Hamper">
+                    <h4>Flower Hamper</h4>
+                    <p>Price: $130</p>
+                    <p>Color: Mixed</p>
+                    <input type="checkbox" class="compareChk">
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4 col-xl-3 product-col" data-category="Gift">
+                <div class="product">
+                    <img src="C.img/anni.png" alt="Anniversary Flowers">
+                    <h4>Anniversary Flower Box</h4>
+                    <p>Price: $170</p>
+                    <p>Color: Red & White</p>
+                    <input type="checkbox" class="compareChk">
+                </div>
+            </div>
+        </div>
+
+        <!-- Compare Section -->
+        <div id="compareSection">
+            <div class="compare-header">
+                <h2>Floral Comparison Results</h2>
+                <p>Here's a detailed side-by-side comparison of your selected items</p>
+            </div>
+
+            <div class="row g-4 justify-content-center" id="cardsContainer"></div>
+
+            <div class="compareTableWrap">
+                <table>
+                    <tr>
+                        <th>Feature Details</th>
+                        <th id="p1Name"></th>
+                        <th id="p2Name"></th>
+                    </tr>
+                    <tr>
+                        <td>Price</td>
+                        <td id="p1Price"></td>
+                        <td id="p2Price"></td>
+                    </tr>
+                    <tr>
+                        <td>Color</td>
+                        <td id="p1Color"></td>
+                        <td id="p2Color"></td>
+                    </tr>
+                </table>
+            </div>
+
+            <button class="reset-btn" onclick="resetComparison()">
+                <i class="fa-solid fa-rotate-right"></i> Reset Comparison
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+        <footer class="footer">
+            <div class="footer-grid">
+                <!-- BRAND -->
+                <div class="footer-brand">
+                    <h2>FLORA PRO</h2>
+                    <p>
+                        Flora Pro is a luxury floral design studio delivering elegant,
+                        contemporary flower styling for weddings, corporate events and
+                        special celebrations worldwide.
+                    </p>
+                    <div class="social">
+                        <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <!-- QUICK LINKS -->
+                <div>
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="compare.html">Comparison</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- SERVICES -->
+                <div>
+                    <h3>Our Services</h3>
+                    <ul>
+                        <li>Wedding Floral Decor</li>
+                        <li>Corporate Event Styling</li>
+                        <li>Luxury Venue Decoration</li>
+                        <li>Private Celebrations</li>
+                        <li>Custom Floral Concepts</li>
+                        <li>Seasonal Arrangements</li>
+                    </ul>
+                </div>
+
+                <!-- CONTACT -->
+                <div>
+                    <h3>Contact</h3>
+                    <p><i class="fa-solid fa-location-dot"></i> Gulshan-e-Iqbal, Karachi</p>
+                    <p><i class="fa-solid fa-phone"></i> +92 XXX XXXXXXXX</p>
+                    <a href="https://mail.google.com/mail/u/0/?fs=1&to=bloomdecor@gmail.com&su=Event+Decoration+Inquiry&body=Hello+Bloom+Decor,%0AI+want+to+book+decoration+for+my+event.&tf=cm" target="_blank" style="text-decoration: none;"><p><i class="fa-solid fa-envelope"></i> info@florapro.com</p></a>
+                    <p><i class="fa-solid fa-clock"></i> Mon - Sat: 9AM - 8PM</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 Flora Pro. All rights reserved.</span>
+                <span>Designed with <i class="fa-solid fa-heart" style="color: var(--rose);"></i> for Excellence</span>
+            </div>
+        </footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// Page Loader
+window.addEventListener('load', () => {
+    setTimeout(() => {
+        document.getElementById('pageLoader').classList.add('hidden');
+    }, 1000);
+});
+
+// Navbar Script
+const nav = document.getElementById('mainNav');
+const menuBtn = document.getElementById('menuBtn');
+const navList = document.getElementById('navList');
+const dropdownLinks = document.querySelectorAll('.nav-item > .nav-link');
+
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+        nav.classList.add('scrolled');
+    } else {
+        nav.classList.remove('scrolled');
+    }
+});
+
+menuBtn.addEventListener('click', () => {
+    navList.classList.toggle('active');
+    const icon = menuBtn.querySelector('i');
+    icon.classList.toggle('fa-bars-staggered');
+    icon.classList.toggle('fa-xmark');
+});
+
+dropdownLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+        if (window.innerWidth <= 992) {
+            e.preventDefault();
+            const parent = link.parentElement;
+            parent.classList.toggle('open');
+        }
+    });
+});
+
+document.addEventListener('click', (e) => {
+    if (window.innerWidth <= 992 && !e.target.closest('.nav-container') && !e.target.closest('.mobile-toggle')) {
+        navList.classList.remove('active');
+        const icon = menuBtn.querySelector('i');
+        if (icon.classList.contains('fa-xmark')) {
+            icon.classList.remove('fa-xmark');
+            icon.classList.add('fa-bars-staggered');
+        }
+    }
+});
+
+// Filter Products
+function filterProducts(cat) {
+    const products = document.querySelectorAll('.product-col');
+    const buttons = document.querySelectorAll('.filters button');
+    
+    buttons.forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    products.forEach(product => {
+        if (cat === "all" || product.dataset.category === cat) {
+            product.style.display = "block";
+        } else {
+            product.style.display = "none";
+        }
+    });
+}
+
+// Update Compare Button State
+const checkboxes = document.getElementsByClassName("compareChk");
+const compareBtn = document.getElementById('compareBtn');
+const selectedCount = document.getElementById('selectedCount');
+
+Array.from(checkboxes).forEach(checkbox => {
+    checkbox.addEventListener('change', () => {
+        const checked = Array.from(checkboxes).filter(cb => cb.checked);
+        selectedCount.textContent = `${checked.length}/2`;
+        compareBtn.disabled = checked.length !== 2;
+        
+        // Add selected class to product card
+        checkbox.closest('.product').classList.toggle('selected', checkbox.checked);
+        
+        // Prevent more than 2 selections
+        if (checked.length > 2) {
+            checkbox.checked = false;
+            checkbox.closest('.product').classList.remove('selected');
+            selectedCount.textContent = `2/2`;
+        }
+    });
+});
+
+// Compare Products
+function compareProducts() {
+    const c = document.getElementsByClassName("compareChk");
+    const s = [];
+    
+    for (let i = 0; i < c.length; i++) {
+        if (c[i].checked) {
+            const p = c[i].closest('.product');
+            s.push({
+                name: p.querySelector("h4").innerText,
+                price: p.querySelectorAll("p")[0].innerText,
+                color: p.querySelectorAll("p")[1].innerText,
+                img: p.querySelector("img").src
+            });
+        }
+    }
+    
+    if (s.length !== 2) {
+        alert("Please select exactly 2 items to compare");
+        return;
+    }
+
+    const compareSection = document.getElementById('compareSection');
+    const cardsContainer = document.getElementById('cardsContainer');
+    
+    compareSection.classList.add('show');
+    cardsContainer.innerHTML = "";
+    
+    s.forEach(x => {
+        cardsContainer.innerHTML += `
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="compareCard">
+                <img src="${x.img}" alt="${x.name}">
+                <h4>${x.name}</h4>
+                <p>${x.price}</p>
+                <p>${x.color}</p>
+            </div>
+        </div>`;
+    });
+
+    document.getElementById('p1Name').innerText = s[0].name;
+    document.getElementById('p2Name').innerText = s[1].name;
+    document.getElementById('p1Price').innerText = s[0].price;
+    document.getElementById('p2Price').innerText = s[1].price;
+    document.getElementById('p1Color').innerText = s[0].color;
+    document.getElementById('p2Color').innerText = s[1].color;
+
+    compareSection.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// Reset Comparison
+function resetComparison() {
+    const checkboxes = document.getElementsByClassName("compareChk");
+    const products = document.getElementsByClassName("product");
+    
+    Array.from(checkboxes).forEach(cb => {
+        cb.checked = false;
+    });
+    
+    Array.from(products).forEach(p => {
+        p.classList.remove('selected');
+    });
+    
+    document.getElementById('compareSection').classList.remove('show');
+    selectedCount.textContent = '0/2';
+    compareBtn.disabled = true;
+    
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>

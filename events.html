@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FloraPro — Events</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Segoe+UI:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --mauve: #9d8189;
+      --rose: #f4acb7;
+      --soft: #ffcad4;
+      --white: #ffffff;
+      --mint: #d8e2dc;
+      --text-dark: #5a4a4f;
+      --text-light: #8b7479;
+      --bg-light: #f9f5f6;
+      --font-main: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-display: 'Playfair Display', serif;
+      --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      --shadow-sm: 0 2px 8px rgba(157, 129, 137, 0.1);
+      --shadow-md: 0 4px 16px rgba(157, 129, 137, 0.15);
+      --shadow-lg: 0 12px 32px rgba(157, 129, 137, 0.2);
+    }
+
+    * { 
+      box-sizing: border-box; 
+      margin: 0; 
+      padding: 0; 
+    }
+    
+    body {
+      font-family: var(--font-main);
+      color: var(--mauve);
+      background: var(--white);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ============================================
+       NAVBAR STYLES (From provided navbar file)
+       ============================================ */
+    .nav-wrapper {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: transparent;
+      transition: var(--transition);
+      padding: 1rem 0;
+    }
+    
+    .nav-wrapper.scrolled {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(15px);
+      box-shadow: 0 2px 20px rgba(157, 129, 137, 0.1);
+      padding: 0.5rem 0;
+    }
+    
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .logo {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition);
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+    
+    .nav-wrapper.scrolled .logo {
+      color: var(--mauve);
+      text-shadow: none;
+    }
+    
+    .logo i {
+      font-size: 1.8rem;
+      animation: gentle-spin 3s ease-in-out infinite;
+    }
+    
+    @keyframes gentle-spin {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(10deg); }
+    }
+    
+    .logo span {
+      color: var(--soft);
+      background: linear-gradient(135deg, var(--soft), var(--rose));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .nav-wrapper.scrolled .logo span {
+      background: linear-gradient(135deg, var(--rose), var(--soft));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .nav-list {
+      display: flex;
+      list-style: none;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    
+    .nav-item {
+      position: relative;
+    }
+    
+    .nav-link {
+      text-decoration: none;
+      color: var(--white);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.5rem 0;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    }
+    
+    .nav-wrapper.scrolled .nav-link {
+      color: var(--text-dark);
+      text-shadow: none;
+    }
+    
+    .nav-link:hover {
+      color: var(--rose);
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--rose), var(--soft));
+      transition: width 0.4s ease;
+      border-radius: 2px;
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: var(--white);
+      min-width: 220px;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(157, 129, 137, 0.2);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: var(--transition);
+      padding: 0.75rem 0;
+      margin-top: 0.5rem;
+      border: 1px solid var(--mint);
+    }
+    
+    .nav-item:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1.5rem;
+      color: var(--text-dark);
+      text-decoration: none;
+      transition: var(--transition);
+      font-size: 0.9rem;
+    }
+    
+    .dropdown-item:hover {
+      background: linear-gradient(90deg, var(--mint), var(--soft));
+      color: var(--mauve);
+      padding-left: 2rem;
+    }
+    
+    .dropdown-item i {
+      color: var(--rose);
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+    
+    .dropdown-item:hover i {
+      transform: scale(1.2);
+      color: var(--mauve);
+    }
+    
+    .mobile-toggle {
+      display: none;
+      font-size: 1.5rem;
+      color: var(--white);
+      cursor: pointer;
+      transition: var(--transition);
+      z-index: 1001;
+    }
+    
+    .nav-wrapper.scrolled .mobile-toggle {
+      color: var(--mauve);
+    }
+
+    /* ============================================
+       HERO SECTION - Award-Winning Design
+       ============================================ */
+    .hero-section {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, #d8e2dc 0%, #ffcad4 50%, #f4acb7 100%);
+      padding: 120px 20px 80px;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 30%, rgba(244, 172, 183, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(216, 226, 220, 0.4) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(255, 202, 212, 0.2) 0%, transparent 70%);
+      animation: gradient-shift 15s ease infinite;
+    }
+
+    @keyframes gradient-shift {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.1); }
+    }
+
+    .floating-elements {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+
+    .floating-icon {
+      position: absolute;
+      font-size: 2rem;
+      opacity: 0.15;
+      animation: float-random 20s ease-in-out infinite;
+    }
+
+    .floating-icon:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; color: var(--rose); }
+    .floating-icon:nth-child(2) { top: 20%; right: 15%; animation-delay: 3s; color: var(--mauve); }
+    .floating-icon:nth-child(3) { bottom: 15%; left: 20%; animation-delay: 6s; color: var(--soft); }
+    .floating-icon:nth-child(4) { bottom: 25%; right: 10%; animation-delay: 9s; color: var(--mint); }
+    .floating-icon:nth-child(5) { top: 40%; left: 5%; animation-delay: 12s; color: var(--rose); }
+    .floating-icon:nth-child(6) { top: 60%; right: 5%; animation-delay: 15s; color: var(--mauve); }
+
+    @keyframes float-random {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(20px, -20px) rotate(90deg); }
+      50% { transform: translate(-10px, -30px) rotate(180deg); }
+      75% { transform: translate(30px, -10px) rotate(270deg); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 900px;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 8px 24px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--mauve);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+      animation: fadeInDown 1s ease-out 0.2s both;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 24px;
+      line-height: 1.2;
+      text-shadow: 2px 4px 8px rgba(157, 129, 137, 0.3);
+      animation: fadeInUp 1s ease-out 0.4s both;
+    }
+
+    .hero-title .highlight {
+      background: linear-gradient(135deg, var(--rose), var(--mauve));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: inline-block;
+      animation: shimmer 3s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.2); }
+    }
+
+    .hero-description {
+      font-size: 1.25rem;
+      color: rgba(255, 255, 255, 0.95);
+      margin-bottom: 40px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.8;
+      text-shadow: 1px 2px 4px rgba(157, 129, 137, 0.2);
+      animation: fadeInUp 1s ease-out 0.6s both;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      margin-top: 50px;
+      animation: fadeInUp 1s ease-out 0.8s both;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--white);
+      display: block;
+      margin-bottom: 8px;
+      text-shadow: 2px 3px 6px rgba(157, 129, 137, 0.3);
+    }
+
+    .stat-label {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.9);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 500;
+    }
+
+    /* ============================================
+       FILTERS SECTION
+       ============================================ */
+    .filters-wrapper {
+      background: var(--white);
+      padding: 30px 20px;
+      position: relative;
+      top: 30px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(157, 129, 137, 0.08);
+    }
+
+    .filters {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .filter-chip {
+      border: 2px solid var(--mint);
+      background: var(--white);
+      padding: 12px 28px;
+      border-radius: 50px;
+      color: var(--mauve);
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+    }
+
+    .filter-chip:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--rose);
+    }
+
+    .filter-chip.active {
+      background: linear-gradient(135deg, var(--rose), var(--mauve));
+      color: var(--white);
+      border-color: transparent;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ============================================
+       PRODUCTS GRID
+       ============================================ */
+    .products-section {
+      background: linear-gradient(to bottom, var(--white), var(--bg-light));
+      padding: 60px 20px 100px;
+    }
+
+    .products {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 32px;
+    }
+
+    .card {
+      background: var(--white);
+      border: none;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      position: relative;
+      height: 100%;
+      min-height: 420px;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(216,226,220,0.3));
+      opacity: 0;
+      transition: var(--transition);
+      z-index: 1;
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card:hover {
+      transform: translateY(-12px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+      background: linear-gradient(135deg, var(--mint), var(--soft));
+      position: relative;
+      z-index: 2;
+    }
+
+    .card-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      color: var(--mauve);
+      font-size: 1.35rem;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      color: var(--text-light);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      margin-top: auto;
+      padding-top: 16px;
+    }
+
+    .btn {
+      padding: 12px 32px;
+      border-radius: 50px;
+      border: none;
+      background: linear-gradient(135deg, var(--rose), var(--mauve));
+      color: var(--white);
+      cursor: pointer;
+      transition: var(--transition);
+      font-weight: 600;
+      font-size: 0.95rem;
+      box-shadow: var(--shadow-sm);
+      width: 100%;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      background: linear-gradient(135deg, var(--mauve), var(--rose));
+    }
+
+    /* ============================================
+       MODAL STYLES
+       ============================================ */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      /* background: rgba(0, 0, 0, 0.6); */
+      z-index: 3000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(5px);
+    }
+
+    .modal.active { 
+      display: flex;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-content {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 30px;
+      margin-top: 50px;
+      max-width: 500px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      animation: slideUp 0.4s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: var(--mint);
+      border: none;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      font-size: 18px;
+      color: var(--mauve);
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background: var(--rose);
+      color: var(--white);
+      transform: rotate(90deg);
+    }
+
+    .modal h2 {
+      font-family: var(--font-display);
+      margin-bottom: 20px;
+      color: var(--mauve);
+      font-size: 1.75rem;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--mauve);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid var(--mint);
+      border-radius: 12px;
+      font-family: var(--font-main);
+      font-size: 0.95rem;
+      transition: var(--transition);
+      background: var(--white);
+      color: var(--text-dark);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--rose);
+      box-shadow: 0 0 0 3px rgba(244, 172, 183, 0.1);
+    }
+
+    .form-group textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 20px;
+    }
+
+    .modal-footer button {
+      padding: 12px 36px;
+      margin-top: -20px;
+      border-radius: 50px;
+      border: none;
+      background: linear-gradient(135deg, var(--rose), var(--mauve));
+      color: var(--white);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: var(--transition);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .modal-footer button:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Response Modal */
+    .response-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 3001;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(5px);
+    }
+
+    .response-modal.active { 
+      display: flex;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .response-content {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 50px 40px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      animation: slideUp 0.4s ease;
+    }
+
+    .response-content h2 {
+      font-family: var(--font-display);
+      color: var(--mauve);
+      margin-bottom: 20px;
+      font-size: 2rem;
+    }
+
+    .response-content p {
+      color: var(--text-light);
+      margin-bottom: 30px;
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    .response-content button {
+      padding: 14px 40px;
+      border-radius: 50px;
+      border: none;
+      background: linear-gradient(135deg, var(--rose), var(--mauve));
+      color: var(--white);
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .response-content button:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+       .footer {
+                background: linear-gradient(135deg, var(--mauve), #7d6670);
+                color: var(--white);
+                padding: 5rem 2rem 2rem;
+                position: relative;
+                overflow: hidden;
+            }
+            
+            .footer::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -50%;
+                width: 200%;
+                height: 100%;
+                background: radial-gradient(circle, rgba(244, 172, 183, 0.1), transparent);
+                pointer-events: none;
+            }
+            
+            .footer-grid {
+                max-width: 1400px;
+                margin: 0 auto;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 3.5rem;
+                margin-bottom: 3rem;
+                position: relative;
+            }
+            
+            .footer-brand h2 {
+                font-size: 2.3rem;
+                margin-bottom: 1.5rem;
+                color: var(--soft);
+                font-weight: 700;
+            }
+            
+            .footer-brand p {
+                margin-bottom: 2rem;
+                opacity: 0.95;
+                line-height: 1.9;
+                color: rgba(255, 255, 255, 0.9);
+            }
+            
+            .social {
+                display: flex;
+                gap: 1.2rem;
+            }
+            
+            .social a {
+                width: 50px;
+                height: 50px;
+                background: rgba(255, 255, 255, 0.15);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+                color: var(--white);
+                text-decoration: none;
+                transition: var(--transition);
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+            }
+            
+            .social a:hover {
+                background: var(--rose);
+                transform: translateY(-5px) scale(1.1);
+                box-shadow: 0 10px 25px rgba(244, 172, 183, 0.4);
+                border-color: var(--rose);
+            }
+            
+            .footer h3 {
+                font-size: 1.5rem;
+                margin-bottom: 2rem;
+                color: var(--soft);
+                font-weight: 600;
+            }
+            
+            .footer ul {
+                list-style: none;
+            }
+            
+            .footer ul li {
+                margin-bottom: 1rem;
+            }
+            
+            .footer ul li a {
+                color: rgba(255, 255, 255, 0.9);
+                text-decoration: none;
+                transition: var(--transition);
+                display: inline-block;
+            }
+            
+            .footer ul li a:hover {
+                color: var(--soft);
+                padding-left: 0.8rem;
+                transform: translateX(5px);
+            }
+            
+            .footer p {
+                color: rgba(255, 255, 255, 0.9);
+                margin-bottom: 0.8rem;
+            }
+            
+            .footer p i {
+                color: var(--rose);
+                margin-right: 0.5rem;
+                font-size: 1.1rem;
+            }
+            
+            .footer-bottom {
+                max-width: 1400px;
+                margin: 0 auto;
+                padding-top: 2.5rem;
+                border-top: 1px solid rgba(255, 255, 255, 0.15);
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 1rem;
+                opacity: 0.9;
+                font-size: 0.95rem;
+                position: relative;
+            }
+
+    /* ============================================
+       RESPONSIVE DESIGN
+       ============================================ */
+    @media (max-width: 1200px) {
+      .products {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 992px) {
+      .nav-list {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        height: 100vh;
+        width: 320px;
+        background: var(--white);
+        flex-direction: column;
+        padding: 100px 30px 30px;
+        transition: 0.5s ease;
+        box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+        align-items: flex-start;
+        gap: 0;
+        overflow-y: auto;
+      }
+
+      .nav-list.active { 
+        right: 0; 
+      }
+
+      .nav-item {
+        width: 100%;
+        border-bottom: 1px solid var(--mint);
+        padding: 15px 0;
+      }
+
+      .nav-link {
+        color: var(--text-dark);
+        text-shadow: none;
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .mobile-toggle { 
+        display: block; 
+      }
+
+      .dropdown-menu {
+        position: static;
+        transform: none;
+        opacity: 1;
+        visibility: visible;
+        display: none;
+        box-shadow: none;
+        border: none;
+        background: var(--bg-light);
+        padding: 10px 0 10px 20px;
+        margin-top: 10px;
+        border-radius: 8px;
+      }
+
+      .nav-item.open .dropdown-menu { 
+        display: block; 
+      }
+
+      .dropdown-item {
+        padding: 10px 15px;
+      }
+
+      .products {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+
+      .hero-title {
+        font-size: 2.5rem;
+      }
+
+      .hero-description {
+        font-size: 1.1rem;
+      }
+
+      .hero-stats {
+        gap: 40px;
+      }
+
+      .stat-number {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-section {
+        min-height: 60vh;
+        padding: 100px 20px 60px;
+      }
+
+      .hero-title {
+        font-size: 2rem;
+      }
+
+      .hero-description {
+        font-size: 1rem;
+      }
+
+      .hero-stats {
+        flex-direction: column;
+        gap: 30px;
+      }
+
+      .filters-wrapper {
+        padding: 30px 15px;
+      }
+
+      .filter-chip {
+        padding: 10px 20px;
+        font-size: 0.85rem;
+      }
+
+      .products-section {
+        padding: 40px 15px 80px;
+      }
+
+      .modal-content,
+      .response-content {
+        padding: 30px 25px;
+        margin: 15px;
+      }
+
+      .modal h2,
+      .response-content h2 {
+        font-size: 1.5rem;
+      }
+
+      .card {
+        min-height: 380px;
+      }
+
+      .card img {
+        height: 200px;
+      }
+
+      .card-body {
+        padding: 20px;
+      }
+
+      .card-title {
+        font-size: 1.2rem;
+      }
+
+      .card-desc {
+        font-size: 0.9rem;
+      }
+
+      .btn {
+        padding: 12px 24px;
+        font-size: 0.85rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .products {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .hero-title {
+        font-size: 1.75rem;
+      }
+
+      .hero-badge {
+        font-size: 0.75rem;
+        padding: 6px 18px;
+      }
+
+      .filters {
+        gap: 8px;
+      }
+
+      .filter-chip {
+        padding: 8px 16px;
+        font-size: 0.8rem;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+      }
+
+      .logo i {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="nav-wrapper" id="mainNav">
+    <div class="nav-container">
+      <a href="home.html" class="logo">
+        <i class="fa-solid fa-seedling"></i>
+        FLORA<span>PRO</span>
+      </a>
+      <ul class="nav-list" id="navList">
+        <li class="nav-item"><a href="home.html" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+        <li class="nav-item">
+          <a href="products.html" class="nav-link">Products <i class="fa-solid fa-chevron-down" style="font-size: 10px"></i></a>
+          <div class="dropdown-menu">
+            <a href="rose.html" class="dropdown-item"><i class="fa-solid fa-leaf"></i> Rose</a>
+            <a href="lilies.html" class="dropdown-item"><i class="fa-solid fa-spa"></i> Lilies</a>
+            <a href="tulips.html" class="dropdown-item"><i class="fa-solid fa-gift"></i> Tulips</a>
+            <a href="jasmine.html" class="dropdown-item"><i class="fa-solid fa-box"></i> Jasmine</a>
+            <a href="peonies.html" class="dropdown-item"><i class="fa-solid fa-leaf"></i> Peonies</a>
+            <a href="sunflowers.html" class="dropdown-item"><i class="fa-solid fa-spa"></i> Sunflowers</a>
+            <a href="orchids.html" class="dropdown-item"><i class="fa-solid fa-gift"></i> Orchids</a>
+            <a href="marigold.html" class="dropdown-item"><i class="fa-solid fa-box"></i> Marigold</a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a href="events.html" class="nav-link">Events <i class="fa-solid fa-chevron-down" style="font-size: 10px"></i></a>
+          <div class="dropdown-menu">
+            <a href="#" class="dropdown-item" data-event-filter="hydrating-serum"><i class="fa-solid fa-church"></i> Mehendi Night</a>
+            <a href="#" class="dropdown-item" data-event-filter="tints"><i class="fa-solid fa-building"></i> Wedding Decor</a>
+            <a href="#" class="dropdown-item" data-event-filter="nourishing-cream"><i class="fa-solid fa-people-group"></i> Bridal Shower</a>
+            <a href="#" class="dropdown-item" data-event-filter="toner"><i class="fa-solid fa-cake-candles"></i> Birthday Bash</a>
+            <a href="#" class="dropdown-item" data-event-filter="gentle-face-wash"><i class="fa-solid fa-people-group"></i> Graduation Ceremony</a>
+            <a href="#" class="dropdown-item" data-event-filter="sunscreen"><i class="fa-solid fa-people-group"></i> Reception Decor</a>
+          </div>
+        </li>
+        <li class="nav-item"><a href="compare.html" class="nav-link">Comparison</a></li>
+        <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="mobile-toggle" id="menuBtn">
+        <i class="fa-solid fa-bars-staggered"></i>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="floating-elements">
+      <i class="fa-solid fa-heart floating-icon"></i>
+      <i class="fa-solid fa-star floating-icon"></i>
+      <i class="fa-solid fa-sparkles floating-icon"></i>
+      <i class="fa-solid fa-flower floating-icon"></i>
+      <i class="fa-solid fa-gift floating-icon"></i>
+      <i class="fa-solid fa-champagne-glasses floating-icon"></i>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">✨ Premium Event Planning</div>
+      <h1 class="hero-title">
+        Celebrate Life's <span class="highlight">Precious Moments</span>
+      </h1>
+      <p class="hero-description">
+        From intimate gatherings to grand celebrations, our curated events transform your vision into unforgettable experiences. Let us craft the perfect atmosphere for your special day.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number">500+</span>
+          <span class="stat-label">Events Hosted</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">98%</span>
+          <span class="stat-label">Happy Clients</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">50+</span>
+          <span class="stat-label">Theme Options</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filters -->
+  <section class="filters-wrapper" aria-label="Filters">
+    <div class="filters">
+      <button class="filter-chip active" data-filter="all">All Events</button>
+      <button class="filter-chip" data-filter="hydrating-serum">Mehendi Night</button>
+      <button class="filter-chip" data-filter="tints">Wedding Decor</button>
+      <button class="filter-chip" data-filter="nourishing-cream">Bridal Shower</button>
+      <button class="filter-chip" data-filter="toner">Birthday Bash</button>
+      <button class="filter-chip" data-filter="gentle-face-wash">Graduation Ceremony</button>
+      <button class="filter-chip" data-filter="sunscreen">Reception Decor</button>
+    </div>
+  </section>
+
+  <!-- Products Grid -->
+  <section class="products-section" aria-label="Events">
+    <div class="products">
+      <article class="card" data-category="hydrating-serum">
+        <img src="E.img/m.png" />
+        <div class="card-body">
+          <div class="card-title">Enchanted Mehendi Night</div>
+          <div class="card-desc">A magical evening with intricate mehendi designs, soft lighting, and traditional music creating an unforgettable atmosphere.</div>
+          <div class="card-meta"><button class="btn" data-event="Enchanted Mehendi Night">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="hydrating-serum">
+        <img src="E.img/m1.png" alt="Mehendi Night Theme" />
+        <div class="card-body">
+          <div class="card-title">Royal Mehendi Gala</div>
+          <div class="card-desc">Experience the grandeur of a royal mehendi gala with luxurious decor and premium mehendi artists.</div>
+          <div class="card-meta"><button class="btn" data-event="Royal Mehendi Gala">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="hydrating-serum">
+        <img src="E.img/m2.png" alt="Mehendi Night Theme" />
+        <div class="card-body">
+          <div class="card-title">Modern Mehendi Mixer</div>
+          <div class="card-desc">A contemporary twist on traditional mehendi nights with modern decor and interactive activities.</div>
+          <div class="card-meta"><button class="btn" data-event="Modern Mehendi Mixer">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="hydrating-serum">
+        <img src="E.img/m3.png" alt="Mehendi Night Theme" />
+        <div class="card-body">
+          <div class="card-title">Boho Mehendi Vibes</div>
+          <div class="card-desc">A bohemian-inspired mehendi night with earthy tones, dreamcatchers, and relaxed vibes.</div>
+          <div class="card-meta"><button class="btn" data-event="Boho Mehendi Vibes">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="hydrating-serum">
+        <img src="E.img/m4.png" alt="Mehendi Night Theme" />
+        <div class="card-body">
+          <div class="card-title">Garden Mehendi Party</div>
+          <div class="card-desc">A garden-themed mehendi party with floral decor, greenery, and a fresh outdoor ambiance.</div>
+          <div class="card-meta"><button class="btn" data-event="Garden Mehendi Party">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="hydrating-serum">
+        <img src="E.img/m5.png" alt="Mehendi Night Theme" />
+        <div class="card-body">
+          <div class="card-title">Vintage Mehendi Soiree</div>
+          <div class="card-desc">A vintage-inspired mehendi soiree with classic decor, antique accents, and timeless elegance.</div>
+          <div class="card-meta"><button class="btn" data-event="Vintage Mehendi Soiree">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="hydrating-serum">
+        <img src="E.img/m6.png" alt="Mehendi Night Theme" />
+        <div class="card-body">
+          <div class="card-title">Traditional Mehendi Celebration</div>
+          <div class="card-desc">Authentic traditional mehendi celebration with cultural rituals and classic ceremonial touches.</div>
+          <div class="card-meta"><button class="btn" data-event="Traditional Mehendi Celebration">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="hydrating-serum">
+        <img src="E.img/m7.png" alt="Mehendi Night Theme" />
+        <div class="card-body">
+          <div class="card-title">Luxury Mehendi Experience</div>
+          <div class="card-desc">An opulent mehendi experience featuring premium services, elegant decor, and exclusive amenities.</div>
+          <div class="card-meta"><button class="btn" data-event="Luxury Mehendi Experience">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="tints">
+        <img src="E.img/b.png" alt="Wedding Decor" />
+        <div class="card-body">
+          <div class="card-title">Classic Elegance Wedding</div>
+          <div class="card-desc">Timeless wedding decor with soft florals, candlelight, and a touch of gold for a romantic atmosphere.</div>
+          <div class="card-meta"><button class="btn" data-event="Classic Elegance Wedding">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="tints">
+        <img src="E.img/b1.png" alt="Wedding Decor" />
+        <div class="card-body">
+          <div class="card-title">Rustic Chic Wedding</div>
+          <div class="card-desc">A rustic-chic wedding with wooden accents, wildflowers, and a cozy, intimate feel.</div>
+          <div class="card-meta"><button class="btn" data-event="Rustic Chic Wedding">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="tints">
+        <img src="E.img/b2.png" alt="Wedding Decor" />
+        <div class="card-body">
+          <div class="card-title">Modern Minimalist Wedding</div>
+          <div class="card-desc">Clean lines, neutral tones, and minimalist decor for a sleek and sophisticated wedding.</div>
+          <div class="card-meta"><button class="btn" data-event="Modern Minimalist Wedding">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="tints">
+        <img src="E.img/b3.png" alt="Wedding Decor" />
+        <div class="card-body">
+          <div class="card-title">Garden Romance Wedding</div>
+          <div class="card-desc">A garden romance wedding with lush greenery, blooming flowers, and a whimsical outdoor setting.</div>
+          <div class="card-meta"><button class="btn" data-event="Garden Romance Wedding">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="tints">
+        <img src="E.img/b4.png" alt="Wedding Decor" />
+        <div class="card-body">
+          <div class="card-title">Vintage Glam Wedding</div>
+          <div class="card-desc">A vintage glam wedding with opulent decor, crystal chandeliers, and a touch of old-world charm.</div>
+          <div class="card-meta"><button class="btn" data-event="Vintage Glam Wedding">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="tints">
+        <img src="E.img/b5.png" alt="Wedding Decor" />
+        <div class="card-body">
+          <div class="card-title">Beachside Bliss Wedding</div>
+          <div class="card-desc">A beachside wedding with sandy toes, ocean views, and a breezy, relaxed atmosphere.</div>
+          <div class="card-meta"><button class="btn" data-event="Beachside Bliss Wedding">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="tints">
+        <img src="E.img/b6.png" alt="Wedding Decor" />
+        <div class="card-body">
+          <div class="card-title">Bohemian Dream Wedding</div>
+          <div class="card-desc">Free-spirited bohemian wedding with macrame details, earthy tones, and natural elements.</div>
+          <div class="card-meta"><button class="btn" data-event="Bohemian Dream Wedding">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="tints">
+        <img src="E.img/b7.png" alt="Wedding Decor" />
+        <div class="card-body">
+          <div class="card-title">Glamorous Ballroom Wedding</div>
+          <div class="card-desc">A grand ballroom wedding with sparkling chandeliers, luxurious fabrics, and sophisticated elegance.</div>
+          <div class="card-meta"><button class="btn" data-event="Glamorous Ballroom Wedding">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="nourishing-cream">
+        <img src="E.img/bs.png" alt="Bridal Shower" />
+        <div class="card-body">
+          <div class="card-title">Tea Party Bridal Shower</div>
+          <div class="card-desc">A charming tea party bridal shower with delicate china, floral arrangements, and sweet treats.</div>
+          <div class="card-meta"><button class="btn" data-event="Tea Party Bridal Shower">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="nourishing-cream">
+        <img src="E.img/bs1.png" alt="Bridal Shower" />
+        <div class="card-body">
+          <div class="card-title">Garden Bridal Shower</div>
+          <div class="card-desc">A garden bridal shower with fresh flowers, greenery, and a serene outdoor setting.</div>
+          <div class="card-meta"><button class="btn" data-event="Garden Bridal Shower">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="nourishing-cream">
+        <img src="E.img/bs2.png" alt="Bridal Shower" />
+        <div class="card-body">
+          <div class="card-title">Spa Retreat Bridal Shower</div>
+          <div class="card-desc">A spa retreat bridal shower with relaxing treatments, soothing music, and a tranquil ambiance.</div>
+          <div class="card-meta"><button class="btn" data-event="Spa Retreat Bridal Shower">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="nourishing-cream">
+        <img src="E.img/bs3.png" alt="Bridal Shower" />
+        <div class="card-body">
+          <div class="card-title">Vintage Bridal Shower</div>
+          <div class="card-desc">A vintage bridal shower with antique decor, lace details, and a nostalgic charm.</div>
+          <div class="card-meta"><button class="btn" data-event="Vintage Bridal Shower">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="nourishing-cream">
+        <img src="E.img/bs4.png" alt="Bridal Shower" />
+        <div class="card-body">
+          <div class="card-title">Boho Bridal Shower</div>
+          <div class="card-desc">A boho bridal shower with macrame decor, earthy tones, and a free-spirited vibe.</div>
+          <div class="card-meta"><button class="btn" data-event="Boho Bridal Shower">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="nourishing-cream">
+        <img src="E.img/bs5.png" alt="Bridal Shower" />
+        <div class="card-body">
+          <div class="card-title">Parisian Bridal Shower</div>
+          <div class="card-desc">A Parisian bridal shower with elegant decor, French pastries, and a touch of sophistication.</div>
+          <div class="card-meta"><button class="btn" data-event="Parisian Bridal Shower">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="nourishing-cream">
+        <img src="E.img/bs6.png" alt="Bridal Shower" />
+        <div class="card-body">
+          <div class="card-title">Brunch & Bubbly Shower</div>
+          <div class="card-desc">A delightful brunch bridal shower with mimosas, gourmet food, and cheerful celebration.</div>
+          <div class="card-meta"><button class="btn" data-event="Brunch & Bubbly Shower">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="nourishing-cream">
+        <img src="E.img/bs7.png" alt="Bridal Shower" />
+        <div class="card-body">
+          <div class="card-title">Glam & Glitter Shower</div>
+          <div class="card-desc">A glamorous bridal shower with sparkling decorations, champagne, and chic celebration vibes.</div>
+          <div class="card-meta"><button class="btn" data-event="Glam & Glitter Shower">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="toner">
+        <img src="E.img/bd.png" alt="Birthday Bash" />
+        <div class="card-body">
+          <div class="card-title">Glamorous Birthday Bash</div>
+          <div class="card-desc">A glamorous birthday bash with sparkling decor, chic details, and a celebratory atmosphere.</div>
+          <div class="card-meta"><button class="btn" data-event="Glamorous Birthday Bash">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="toner">
+        <img src="E.img/bd1.png" alt="Birthday Bash" />
+        <div class="card-body">
+          <div class="card-title">Tropical Birthday Party</div>
+          <div class="card-desc">A tropical birthday party with vibrant colors, exotic flowers, and a fun, relaxed vibe.</div>
+          <div class="card-meta"><button class="btn" data-event="Tropical Birthday Party">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="toner">
+        <img src="E.img/bd2.png" alt="Birthday Bash" />
+        <div class="card-body">
+          <div class="card-title">Vintage Birthday Party</div>
+          <div class="card-desc">A vintage birthday party with retro decor, classic games, and a nostalgic touch.</div>
+          <div class="card-meta"><button class="btn" data-event="Vintage Birthday Party">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="toner">
+        <img src="E.img/bd3.png" alt="Birthday Bash" />
+        <div class="card-body">
+          <div class="card-title">Art Studio Birthday</div>
+          <div class="card-desc">An art studio birthday with creative activities, colorful decor, and a hands-on experience.</div>
+          <div class="card-meta"><button class="btn" data-event="Art Studio Birthday">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="toner">
+        <img src="E.img/bd4.png" alt="Sports-Themed Birthday" />
+        <div class="card-body">
+          <div class="card-title">Sports-Themed Birthday</div>
+          <div class="card-desc">A sports-themed birthday with team colors, fun games, and an active, energetic atmosphere.</div>
+          <div class="card-meta"><button class="btn" data-event="Sports-Themed Birthday">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="toner">
+        <img src="E.img/bd5.png" alt="Movie Night Birthday" />
+        <div class="card-body">
+          <div class="card-title">Movie Night Birthday</div>
+          <div class="card-desc">A movie night birthday with a cozy setup, favorite films, and a cinematic experience.</div>
+          <div class="card-meta"><button class="btn" data-event="Movie Night Birthday">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="toner">
+        <img src="E.img/bd6.png" alt="Gaming Party Birthday" />
+        <div class="card-body">
+          <div class="card-title">Gaming Party Birthday</div>
+          <div class="card-desc">An exciting gaming party with video game stations, tournaments, and tech-savvy fun.</div>
+          <div class="card-meta"><button class="btn" data-event="Gaming Party Birthday">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="toner">
+        <img src="E.img/bd7.png" alt="Pool Party Birthday" />
+        <div class="card-body">
+          <div class="card-title">Pool Party Birthday</div>
+          <div class="card-desc">A refreshing pool party birthday with water games, tropical vibes, and summer fun.</div>
+          <div class="card-meta"><button class="btn" data-event="Pool Party Birthday">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="gentle-face-wash">
+        <img src="E.img/g.png" alt="Graduation Ceremony" />
+        <div class="card-body">
+          <div class="card-title">Classic Graduation Ceremony</div>
+          <div class="card-desc">A classic graduation ceremony with traditional decor, academic regalia, and a formal atmosphere.</div>
+          <div class="card-meta"><button class="btn" data-event="Classic Graduation Ceremony">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="gentle-face-wash">
+        <img src="E.img/g1.png" alt="Graduation Ceremony" />
+        <div class="card-body">
+          <div class="card-title">Outdoor Graduation Party</div>
+          <div class="card-desc">An outdoor graduation party with a casual setup, festive decor, and a celebratory mood.</div>
+          <div class="card-meta"><button class="btn" data-event="Outdoor Graduation Party">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="gentle-face-wash">
+        <img src="E.img/g2.png" alt="Graduation Ceremony" />
+        <div class="card-body">
+          <div class="card-title">Themed Graduation Gala</div>
+          <div class="card-desc">A themed graduation gala with creative decor, fun activities, and a lively celebration.</div>
+          <div class="card-meta"><button class="btn" data-event="Themed Graduation Gala">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="gentle-face-wash">
+        <img src="E.img/g3.png" alt="Graduation Ceremony" />
+        <div class="card-body">
+          <div class="card-title">Casual Graduation BBQ</div>
+          <div class="card-desc">A casual graduation BBQ with a relaxed setup, delicious food, and a fun, informal vibe.</div>
+          <div class="card-meta"><button class="btn" data-event="Casual Graduation BBQ">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="gentle-face-wash">
+        <img src="E.img/g4.png" alt="Graduation Ceremony" />
+        <div class="card-body">
+          <div class="card-title">Formal Graduation Ball</div>
+          <div class="card-desc">A formal graduation ball with elegant decor, fine dining, and a sophisticated celebration.</div>
+          <div class="card-meta"><button class="btn" data-event="Formal Graduation Ball">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="gentle-face-wash">
+        <img src="E.img/g5.png" alt="Graduation Ceremony" />
+        <div class="card-body">
+          <div class="card-title">Virtual Graduation Party</div>
+          <div class="card-desc">A virtual graduation party with online activities, digital decor, and a celebratory virtual experience.</div>
+          <div class="card-meta"><button class="btn" data-event="Virtual Graduation Party">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="gentle-face-wash">
+        <img src="E.img/g6.png" alt="Graduation Ceremony" />
+        <div class="card-body">
+          <div class="card-title">Garden Graduation Celebration</div>
+          <div class="card-desc">A beautiful garden graduation with natural beauty, floral arrangements, and outdoor charm.</div>
+          <div class="card-meta"><button class="btn" data-event="Garden Graduation Celebration">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="gentle-face-wash">
+        <img src="E.img/g7.png" alt="Graduation Ceremony" />
+        <div class="card-body">
+          <div class="card-title">Rooftop Graduation Soiree</div>
+          <div class="card-desc">A stylish rooftop graduation with city views, modern decor, and an upscale atmosphere.</div>
+          <div class="card-meta"><button class="btn" data-event="Rooftop Graduation Soiree">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="sunscreen">
+        <img src="E.img/r.png" alt="Reception Decor" />
+        <div class="card-body">
+          <div class="card-title">Elegant Reception Decor</div>
+          <div class="card-desc">An elegant reception with sophisticated decor, soft lighting, and a refined atmosphere.</div>
+          <div class="card-meta"><button class="btn" data-event="Elegant Reception Decor">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="sunscreen">
+        <img src="E.img/r1.png" alt="Reception Decor" />
+        <div class="card-body">
+          <div class="card-title">Rustic Reception Decor</div>
+          <div class="card-desc">A rustic reception with wooden accents, wildflowers, and a cozy, intimate feel.</div>
+          <div class="card-meta"><button class="btn" data-event="Rustic Reception Decor">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="sunscreen">
+        <img src="E.img/r2.png" alt="Reception Decor" />
+        <div class="card-body">
+          <div class="card-title">Modern Reception Decor</div>
+          <div class="card-desc">A modern reception with clean lines, neutral tones, and a sleek, sophisticated atmosphere.</div>
+          <div class="card-meta"><button class="btn" data-event="Modern Reception Decor">Book Now</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="sunscreen">
+        <img src="E.img/r3.png" alt="Reception Decor" />
+        <div class="card-body">
+          <div class="card-title">Garden Reception Decor</div>
+          <div class="card-desc">A garden reception with lush greenery, blooming flowers, and a whimsical outdoor setting.</div>
+          <div class="card-meta"><button class="btn" data-event="Garden Reception Decor">Book Now</button></div>
+        </div>
+        </article>
+        <article class="card" data-category="sunscreen">
+    <img src="E.img/r4.png" alt="Vintage Reception Decor" />
+    <div class="card-body">
+      <div class="card-title">Vintage Reception Decor</div>
+      <div class="card-desc">A vintage reception with antique decor, lace details, and a nostalgic charm.</div>
+      <div class="card-meta"><button class="btn" data-event="Vintage Reception Decor">Book Now</button></div>
+    </div>
+  </article>
+
+  <article class="card" data-category="sunscreen">
+    <img src="E.img/r5.png" alt="Boho Reception Decor" />
+    <div class="card-body">
+      <div class="card-title">Boho Reception Decor</div>
+      <div class="card-desc">A boho reception with macrame decor, earthy tones, and a free-spirited vibe.</div>
+      <div class="card-meta"><button class="btn" data-event="Boho Reception Decor">Book Now</button></div>
+    </div>
+  </article>
+
+  <article class="card" data-category="sunscreen">
+    <img src="E.img/r6.png" alt="Glamorous Reception Decor" />
+    <div class="card-body">
+      <div class="card-title">Glamorous Reception Decor</div>
+      <div class="card-desc">A glamorous reception with sparkling details, luxurious fabrics, and opulent design.</div>
+      <div class="card-meta"><button class="btn" data-event="Glamorous Reception Decor">Book Now</button></div>
+    </div>
+  </article>
+
+  <article class="card" data-category="sunscreen">
+    <img src="E.img/r7.png" alt="Ballroom Reception Decor" />
+    <div class="card-body">
+      <div class="card-title">Ballroom Reception Decor</div>
+      <div class="card-desc">A grand ballroom reception with chandelier lighting, elegant centerpieces, and classic sophistication.</div>
+      <div class="card-meta"><button class="btn" data-event="Ballroom Reception Decor">Book Now</button></div>
+    </div>
+  </article>
+
+</div>
+</section>
+<!-- Booking Modal -->
+  <div class="modal" id="bookingModal">
+    <div class="modal-content">
+      <button class="modal-close" id="closeModal">&times;</button>
+      <h2>Book Your Event</h2>
+      <form id="bookingForm">
+        <div class="form-group">
+          <label for="eventName">Event Name</label>
+          <input type="text" id="eventName" placeholder="Enter Event Here" required readonly>
+        </div>
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" placeholder="Your Full Name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="your.email@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="guests">Number of Guests</label>
+          <select id="guests" required>
+            <option value="">Select Guest Count</option>
+            <option value="10-20">10-20</option>
+            <option value="20-50">20-50</option>
+            <option value="50-100">50-100</option>
+            <option value="100+">100+</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="requirements">Special Requirements</label>
+          <textarea id="requirements" placeholder="Dietary restrictions, accessibility needs, specific requests..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="submit">Submit Booking</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- Response Modal -->
+  <div class="response-modal" id="responseModal">
+    <div class="response-content">
+      <h2>🌸 Booking Received!</h2>
+      <p>Your event is as good as blooming! Our team will contact you within 24 hours to finalize the details and sprinkle some extra magic on your special day. Get ready for an unforgettable experience with FloraPro!</p>
+      <button id="closeResponseModal">Close</button>
+    </div>
+  </div>
+  <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <!-- BRAND -->
+            <div class="footer-brand">
+                <h2>FLORA PRO</h2>
+                <p>
+                    Flora Pro is a luxury floral design studio delivering elegant,
+                    contemporary flower styling for weddings, corporate events and
+                    special celebrations worldwide.
+                </p>
+                <div class="social">
+                    <a href="https://www.facebook.com/" aria-label="Facebook" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/accounts/login/?hl=en" aria-label="Instagram" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/" aria-label="LinkedIn" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <!-- QUICK LINKS -->
+            <div>
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="compare.html">Comparison</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- SERVICES -->
+            <div>
+                <h3>Our Services</h3>
+                <ul>
+                    <li>Wedding Floral Decor</li>
+                    <li>Corporate Event Styling</li>
+                    <li>Luxury Venue Decoration</li>
+                    <li>Private Celebrations</li>
+                    <li>Custom Floral Concepts</li>
+                    <li>Seasonal Arrangements</li>
+                </ul>
+            </div>
+
+            <!-- CONTACT -->
+            <div>
+                <h3>Contact</h3>
+                <p><i class="fa-solid fa-location-dot"></i> Gulshan-e-Iqbal, Karachi</p>
+                <p><i class="fa-solid fa-phone"></i> +92 XXX XXXX XXX</p>
+                <a href="https://mail.google.com/mail/u/0/?fs=1&to=bloomdecor@gmail.com&su=Event+Decoration+Inquiry&body=Hello+Bloom+Decor,%0AI+want+to+book+decoration+for+my+event.&tf=cm" target="_blank" style="text-decoration: none;"><p><i class="fa-solid fa-envelope"></i> info@florapro.com</p></a>
+                <p><i class="fa-solid fa-clock"></i> Mon - Sat: 9AM - 8PM</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 Flora Pro. All rights reserved.</span>
+            <span>Designed with <i class="fa-solid fa-heart" style="color: var(--rose);"></i> for Excellence</span>
+        </div>
+    </footer>
+    <script>
+    // ============================================
+    // NAVBAR FUNCTIONALITY
+    // ============================================
+    const nav = document.getElementById('mainNav');
+    const menuBtn = document.getElementById('menuBtn');
+    const navList = document.getElementById('navList');
+    const dropdownLinks = document.querySelectorAll('.nav-item > .nav-link');
+
+    // Scroll effect
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    });
+
+    // Mobile menu toggle
+    menuBtn.addEventListener('click', () => {
+      navList.classList.toggle('active');
+      const icon = menuBtn.querySelector('i');
+      icon.classList.toggle('fa-bars-staggered');
+      icon.classList.toggle('fa-xmark');
+    });
+
+    // Dropdown toggle for mobile
+    dropdownLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        if (window.innerWidth <= 992) {
+          e.preventDefault();
+          const parent = link.parentElement;
+          parent.classList.toggle('open');
+        }
+      });
+    });
+
+    // Close nav on link click (non-dropdown)
+    document.querySelectorAll('.nav-link:not(.dropdown-menu a)').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 992) {
+          navList.classList.remove('active');
+          const icon = menuBtn.querySelector('i');
+          if (icon.classList.contains('fa-xmark')) {
+            icon.classList.remove('fa-xmark');
+            icon.classList.add('fa-bars-staggered');
+          }
+        }
+      });
+    });
+
+    // Close nav on outside click
+    document.addEventListener('click', (e) => {
+      if (window.innerWidth <= 992 && !e.target.closest('.nav-container') && !e.target.closest('.mobile-toggle')) {
+        navList.classList.remove('active');
+        const icon = menuBtn.querySelector('i');
+        if (icon.classList.contains('fa-xmark')) {
+          icon.classList.remove('fa-xmark');
+          icon.classList.add('fa-bars-staggered');
+        }
+      }
+    });
+
+    // ============================================
+    // FILTERING SYSTEM (Show 8 cards per category)
+    // ============================================
+    const chips = document.querySelectorAll('.filter-chip');
+    const cards = document.querySelectorAll('.card');
+
+    function filterEvents(filter) {
+      // Update active chip
+      chips.forEach(c => c.classList.remove('active'));
+      const activeChip = Array.from(chips).find(chip => chip.dataset.filter === filter);
+      if (activeChip) {
+        activeChip.classList.add('active');
+      }
+
+      // Show all cards if "all" filter
+      if (filter === 'all') {
+        cards.forEach(card => { 
+          card.style.display = ''; 
+        });
+        return;
+      }
+
+      // Hide all cards first
+      cards.forEach(card => { 
+        card.style.display = 'none'; 
+      });
+
+      // Show first 8 cards of selected category
+      let count = 0;
+      cards.forEach(card => {
+        if (count < 8 && card.dataset.category === filter) {
+          card.style.display = '';
+          count++;
+        }
+      });
+    }
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const filter = chip.dataset.filter;
+        filterEvents(filter);
+      });
+    });
+
+    // ============================================
+    // NAVBAR EVENT DROPDOWN FILTERING
+    // ============================================
+    const eventDropdownItems = document.querySelectorAll('.dropdown-item[data-event-filter]');
+    
+    eventDropdownItems.forEach(item => {
+      item.addEventListener('click', (e) => {
+        e.preventDefault();
+        const filter = item.dataset.eventFilter;
+        
+        // Scroll to filters section
+        const filtersSection = document.querySelector('.filters-wrapper');
+        if (filtersSection) {
+          filtersSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        
+        // Apply filter after a short delay to ensure scroll completes
+        setTimeout(() => {
+          filterEvents(filter);
+        }, 500);
+        
+        // Close mobile menu if open
+        if (window.innerWidth <= 992) {
+          navList.classList.remove('active');
+          const icon = menuBtn.querySelector('i');
+          if (icon.classList.contains('fa-xmark')) {
+            icon.classList.remove('fa-xmark');
+            icon.classList.add('fa-bars-staggered');
+          }
+        }
+      });
+    });
+
+    // ============================================
+    // MODAL FUNCTIONALITY
+    // ============================================
+    const modal = document.getElementById('bookingModal');
+    const responseModal = document.getElementById('responseModal');
+    const closeModal = document.getElementById('closeModal');
+    const closeResponseModal = document.getElementById('closeResponseModal');
+    const bookingForm = document.getElementById('bookingForm');
+
+    // Open booking modal
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const eventName = btn.dataset.event || btn.closest('.card').querySelector('.card-title').textContent;
+        document.getElementById('eventName').value = eventName;
+        modal.classList.add('active');
+      });
+    });
+
+    // Close modals
+    closeModal.addEventListener('click', () => {
+      modal.classList.remove('active');
+    });
+
+    closeResponseModal.addEventListener('click', () => {
+      responseModal.classList.remove('active');
+    });
+
+    // Submit form
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      modal.classList.remove('active');
+      responseModal.classList.add('active');
+      bookingForm.reset();
+    });
+
+    // Close modals on outside click
+    window.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('active');
+      if (e.target === responseModal) responseModal.classList.remove('active');
+    });
+  </script>
+</body>
+</html>
